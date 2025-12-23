@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fredi's Grille | Homestyle Cooking in Burton, MI</title>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://img.icons8.com/color/48/000000/restaurant-.png">
+    
+    <style>
+        /* ===== CSS VARIABLES ===== */
+        :root {
+            --primary: #C41E3A; /* Classic restaurant red */
+            --primary-dark: #9e182f;
+            --secondary: #2E7D32; /* Complementary green */
+            --light: #FFF9F0; /* Warm off-white */
+            --dark: #333333;
+            --gray: #666666;
+            --light-gray: #f5f5f5;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* ===== BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1rem;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        /* ===== DEMO BANNER ===== */
+        .demo-banner {
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1100;
+        }
+
+        /* ===== HEADER & NAVIGATION ===== */
+        header {
+            position: fixed;
+            top: 50px;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 249, 240, 0.95);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 60px;
+            width: auto;
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 0;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: -5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            padding-top: 180px;
+            padding-bottom: 100px;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border-color: white;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* ===== FOOD GALLERY SECTION ===== */
+        .gallery-section {
+            background-color: white;
+            padding: 80px 0;
+        }
+
+        .gallery-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .gallery-tab {
+            padding: 10px 25px;
+            background: var(--light-gray);
+            border: none;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .gallery-tab.active,
+        .gallery-tab:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--shadow);
+            height: 250px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .img-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: white;
+            padding: 20px 15px 10px;
+            transform: translateY(10px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover .img-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== INFO SECTION WITH MAP ===== */
+        .info-section {
+            background-color: var(--light-gray);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .info-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .info-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .info-card p {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .hours-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .hours-table tr {
+            border-bottom: 1px solid #eee;
+        }
+
+        .hours-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .hours-table td {
+            padding: 10px 0;
+        }
+
+        .hours-table td:first-child {
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .hours-table td:last-child {
+            text-align: right;
+        }
+
+        /* ===== MENU SECTION ===== */
+        .menu-section {
+            background-color: white;
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .menu-tab {
+            padding: 12px 30px;
+            background: white;
+            border: 2px solid #eee;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .menu-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .menu-tab:hover:not(.active) {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .menu-content {
+            display: none;
+        }
+
+        .menu-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .menu-category {
+            margin-bottom: 50px;
+        }
+
+        .menu-category h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid #eee;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-item-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .menu-item-content {
+            padding: 20px;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .menu-item-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .menu-item-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .menu-item-desc {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .menu-item-order {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--secondary);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .menu-item-order:hover {
+            background: #1f5c22;
+            transform: scale(1.05);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: white;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .footer-col p {
+            color: #bbb;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .footer-col i {
+            color: var(--primary);
+            margin-top: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+
+        /* ===== WHATSAPP FLOAT BUTTON ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .whatsapp-float:hover {
+            background: #1da851;
+            transform: scale(1.1);
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1200px) {
+            .info-grid,
+            .footer-content,
+            .menu-items,
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .demo-banner {
+                font-size: 0.8rem;
+                padding: 12px;
+            }
+
+            header {
+                top: 44px;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 114px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 30px 0;
+                box-shadow: var(--shadow);
+                transform: translateY(-150%);
+                transition: transform 0.5s ease;
+                z-index: 999;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+            }
+
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 15px 0;
+                border-bottom: 1px solid #eee;
+            }
+
+            .nav-links a::after {
+                display: none;
+            }
+
+            .hero {
+                padding-top: 160px;
+                padding-bottom: 80px;
+            }
+
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+                padding: 0 20px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+
+            .info-grid,
+            .footer-content,
+            .menu-items,
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-tabs,
+            .gallery-tabs {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .menu-tab,
+            .gallery-tab {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .logo-text h1 {
+                font-size: 1.5rem;
+            }
+
+            .info-card {
+                padding: 20px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Demo Banner -->
+    <div class="demo-banner">
+        <strong>Professional Redesign Concept for Fredi's Grille</strong> • A Free Demo by Md Hasnat, Full Stack Developer
+    </div>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <!-- Replace with actual logo: <img src="fredisgrille.png" alt="Fredi's Grille Logo" class="logo-img"> -->
+                <div class="logo-img" style="background: var(--primary); color: white; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 1.5rem; font-weight: bold;">FG</div>
+                <div class="logo-text">
+                    <h1>Fredi's Grille</h1>
+                    <p>Homestyle Cooking in Burton, MI</p>
+                </div>
+            </a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#info">Hours & Location</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Homestyle Cooking At Its Best!</h1>
+            <p>Experience authentic, made-from-scratch breakfast, lunch, and dinner in Burton, Michigan. Family recipes served with pride since 1978.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary">
+                    <i class="fas fa-utensils"></i> View Our Menu
+                </a>
+                <a href="#info" class="btn btn-secondary">
+                    <i class="fas fa-directions"></i> Get Directions
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Delicious Dishes</h2>
+                <p>A taste of what we serve daily at Fredi's Grille</p>
+            </div>
+
+            <!-- Gallery Filter Tabs -->
+            <div class="gallery-tabs">
+                <button class="gallery-tab active" data-filter="all">All Dishes</button>
+                <button class="gallery-tab" data-filter="breakfast">Breakfast</button>
+                <button class="gallery-tab" data-filter="lunch">Lunch</button>
+                <button class="gallery-tab" data-filter="dinner">Dinner</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid">
+                <!-- Breakfast Images -->
+                <div class="gallery-item breakfast">
+                    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Fluffy buttermilk pancakes with butter and syrup" loading="lazy">
+                    <div class="img-overlay"><span>Homestyle Pancakes</span></div>
+                </div>
+                <div class="gallery-item breakfast">
+                    <img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Hearty farmer's breakfast plate with eggs and bacon" loading="lazy">
+                    <div class="img-overlay"><span>Farmer's Breakfast</span></div>
+                </div>
+                <div class="gallery-item breakfast">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Freshly made breakfast burrito" loading="lazy">
+                    <div class="img-overlay"><span>Breakfast Burrito</span></div>
+                </div>
+
+                <!-- Lunch Images -->
+                <div class="gallery-item lunch">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Juicy classic cheeseburger with lettuce and tomato" loading="lazy">
+                    <div class="img-overlay"><span>Classic Burger</span></div>
+                </div>
+                <div class="gallery-item lunch">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Triple decker club sandwich on a plate" loading="lazy">
+                    <div class="img-overlay"><span>Club Sandwich</span></div>
+                </div>
+                <div class="gallery-item lunch">
+                    <img src="https://images.unsplash.com/photo-1546793665-c74683f339c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Fresh Caesar salad with croutons and parmesan" loading="lazy">
+                    <div class="img-overlay"><span>Caesar Salad</span></div>
+                </div>
+
+                <!-- Dinner Images -->
+                <div class="gallery-item dinner">
+                    <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Grilled salmon with lemon and herbs" loading="lazy">
+                    <div class="img-overlay"><span>Grilled Salmon</span></div>
+                </div>
+                <div class="gallery-item dinner">
+                    <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="New York strip steak cooked to perfection" loading="lazy">
+                    <div class="img-overlay"><span>NY Strip Steak</span></div>
+                </div>
+                <div class="gallery-item dinner">
+                    <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Chicken parmesan with pasta and marinara" loading="lazy">
+                    <div class="img-overlay"><span>Chicken Parmesan</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section with Map -->
+    <section class="info-section" id="info">
+        <div class="container">
+            <div class="section-title">
+                <h2>Visit Us Today</h2>
+            </div>
+
+            <div class="info-grid">
+                <!-- Map Card -->
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>Our Location</h3>
+                    <div class="map-container">
+                        <!-- Replace YOUR_API_KEY with actual Google Maps API Key -->
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2933.112036900114!2d-83.636612924264!3d42.99623197114975!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8823765d7bdb9f8d%3A0x4c5b92a6a8b2b2b2!2s2280%20S%20Center%20Rd%2C%20Burton%2C%20MI%2048519%2C%20USA!5e0!3m2!1sen!2sbd!4v1691234567890!5m2!1sen!2sbd" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                    <p><strong>2280 S. Center Rd.</strong><br>Burton, MI 48519</p>
+                    <a href="https://maps.google.com/?q=2280+S+Center+Rd+Burton+MI+48519" class="btn btn-primary" target="_blank">
+                        <i class="fas fa-directions"></i> Get Directions
+                    </a>
+                </div>
+
+                <!-- Hours Card -->
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Hours of Operation</h3>
+                    <table class="hours-table">
+                        <tr><td>Monday</td><td>7AM – 8PM</td></tr>
+                        <tr><td>Tuesday</td><td>7AM – 8PM</td></tr>
+                        <tr><td>Wednesday</td><td>7AM – 8PM</td></tr>
+                        <tr><td>Thursday</td><td>7AM – 8PM</td></tr>
+                        <tr><td>Friday</td><td>7AM – 8:30PM</td></tr>
+                        <tr><td>Saturday</td><td>7AM – 8PM</td></tr>
+                        <tr><td>Sunday</td><td>7AM – 8PM</td></tr>
+                    </table>
+                </div>
+
+                <!-- Contact Card -->
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3>Contact Us</h3>
+                    <p>Call to place an order or for inquiries</p>
+                    <p style="font-size: 1.5rem; font-weight: 700; color: var(--primary);">(810) 742-8695</p>
+                    <a href="tel:+18107428695" class="btn btn-primary">
+                        <i class="fas fa-phone"></i> Call Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Menu</h2>
+                <p>Fresh, homemade dishes made with love</p>
+            </div>
+
+            <div class="menu-tabs">
+                <div class="menu-tab active" data-tab="breakfast">Breakfast</div>
+                <div class="menu-tab" data-tab="lunch">Lunch</div>
+                <div class="menu-tab" data-tab="dinner">Dinner</div>
+            </div>
+
+            <!-- Breakfast Menu -->
+            <div class="menu-content active" id="breakfast-content">
+                <div class="menu-category">
+                    <h3>Breakfast Classics</h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Fluffy pancakes" class="menu-item-img">
+                            <div class="menu-item-content">
+                                <div class="menu-item-header">
+                                    <h4 class="menu-item-title">Homestyle Pancakes</h4>
+                                    <span class="menu-item-price">$8.99</span>
+                                </div>
+                                <p class="menu-item-desc">Fluffy buttermilk pancakes served with butter and maple syrup.</p>
+                                <a href="https://wa.me/8801673346203?text=Hi%20Fredi's%20Grille!%20I'd%20like%20to%20order%20Homestyle%20Pancakes%20for%20breakfast." class="menu-item-order" target="_blank">
+                                    <i class="fab fa-whatsapp"></i> Order on WhatsApp
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="menu-item">
+                            <img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Farmer's breakfast" class="menu-item-img">
+                            <div class="menu-item-content">
+                                <div class="menu-item-header">
+                                    <h4 class="menu-item-title">Farmer's Breakfast</h4>
+                                    <span class="menu-item-price">$12.99</span>
+                                </div>
+                                <p class="menu-item-desc">Three eggs, bacon, sausage, hash browns, and toast.</p>
+                                <a href="https://wa.me/8801673346203?text=Hi%20Fredi's%20Grille!%20I'd%20like%20to%20order%20Farmer's%20Breakfast." class="menu-item-order" target="_blank">
+                                    <i class="fab fa-whatsapp"></i> Order on WhatsApp
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="menu-item">
+                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Breakfast burrito" class="menu-item-img">
+                            <div class="menu-item-content">
+                                <div class="menu-item-header">
+                                    <h4 class="menu-item-title">Breakfast Burrito</h4>
+                                    <span class="menu-item-price">$10.49</span>
+                                </div>
+                                <p class="menu-item-desc">Scrambled eggs, cheese, potatoes, and your choice of meat in a flour tortilla.</p>
+                                <a href="https://wa.me/8801673346203?text=Hi%20Fredi's%20Grille!%20I'd%20like%20to%20order%20a%20Breakfast%20Burrito." class="menu-item-order" target="_blank">
+                                    <i class="fab fa-whatsapp"></i> Order on WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lunch Menu -->
+            <div class="menu-content" id="lunch-content">
+                <div class="menu-category">
+                    <h3>Lunch Specials</h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Classic burger" class="menu-item-img">
+                            <div class="menu-item-content">
+                                <div class="menu-item-header">
+                                    <h4 class="menu-item-title">Classic Burger</h4>
+                                    <span class="menu-item-price">$11.99</span>
+                                </div>
+                                <p class="menu-item-desc">1/2 lb beef patty with lettuce, tomato, onion, and special sauce.</p>
+                                <a href="https://wa.me/8801673346203?text=Hi%20Fredi's%20Grille!%20I'd%20like%20to%20order%20a%20Classic%20Burger%20for%20lunch." class="menu-item-order" target="_blank">
+                                    <i class="fab fa-whatsapp"></i> Order on WhatsApp
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="menu-item">
+                            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Club sandwich" class="menu-item-img">
+                            <div class="menu-item-content">
+                                <div class="menu-item-header">
+                                    <h4 class="menu-item-title">Club Sandwich</h4>
+                                    <span class="menu-item-price">$10.99</span>
+                                </div>
+                                <p class="menu-item-desc">Triple-decker with turkey, bacon, lettuce, tomato, and mayo.</p>
+                                <a href="https://wa.me/8801673346203?text=Hi%20Fredi's%20Grille!%20I'd%20like%20to%20order%20a%20Club%20Sandwich." class="menu-item-order" target="_blank">
+                                    <i class="fab fa-whatsapp"></i> Order on WhatsApp
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="menu-item">
+                            <img src="https://images.unsplash.com/photo-1546793665-c74683f339c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Caesar salad" class="menu-item-img">
+                            <div class="menu-item-content">
+                                <div class="menu-item-header">
+                                    <h4 class="menu-item-title">Caesar Salad</h4>
+                                    <span class="menu-item-price">$9.99</span>
+                                </div>
+                                <p class="menu-item-desc">Fresh romaine, croutons, parmesan, and creamy Caesar dressing.</p>
+                                <a href="https://wa.me/8801673346203?text=Hi%20Fredi's%20Grille!%20I'd%20like%20to%20order%20a%20Caesar%20Salad." class="menu-item-order" target="_blank">
+                                    <i class="fab fa-whatsapp"></i> Order on WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dinner Menu -->
+            <div class="menu-content" id="dinner-content">
+                <div class="menu-category">
+                    <h3>Dinner Favorites</h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Grilled salmon" class="menu-item-img">
+                            <div class="menu-item-content">
+                                <div class="menu-item-header">
+                                    <h4 class="menu-item-title">Grilled Salmon</h4>
+                                    <span class="menu-item-price">$18.99</span>
+                                </div>
+                                <p class="menu-item-desc">Atlantic salmon fillet with lemon butter sauce and seasonal vegetables.</p>
+                                <a href="https://wa.me/8801673346203?text=Hi%20Fredi's%20Grille!%20I'd%20like%20to%20order%20Grilled%20Salmon%20for%20dinner." class="menu-item-order" target="_blank">
+                                    <i class="fab fa-whatsapp"></i> Order on WhatsApp
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="menu-item">
+                            <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="NY strip steak" class="menu-item-img">
+                            <div class="menu-item-content">
+                                <div class="menu-item-header">
+                                    <h4 class="menu-item-title">New York Strip Steak</h4>
+                                    <span class="menu-item-price">$24.99</span>
+                                </div>
+                                <p class="menu-item-desc">12 oz. steak cooked to perfection, served with mashed potatoes.</p>
+                                <a href="https://wa.me/8801673346203?text=Hi%20Fredi's%20Grille!%20I'd%20like%20to%20order%20a%20New%20York%20Strip%20Steak." class="menu-item-order" target="_blank">
+                                    <i class="fab fa-whatsapp"></i> Order on WhatsApp
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="menu-item">
+                            <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Chicken parmesan" class="menu-item-img">
+                            <div class="menu-item-content">
+                                <div class="menu-item-header">
+                                    <h4 class="menu-item-title">Chicken Parmesan</h4>
+                                    <span class="menu-item-price">$16.99</span>
+                                </div>
+                                <p class="menu-item-desc">Breaded chicken breast with marinara and melted mozzarella over pasta.</p>
+                                <a href="https://wa.me/8801673346203?text=Hi%20Fredi's%20Grille!%20I'd%20like%20to%20order%20Chicken%20Parmesan." class="menu-item-order" target="_blank">
+                                    <i class="fab fa-whatsapp"></i> Order on WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>Fredi's Grille</h3>
+                    <p>Authentic homestyle cooking made from scratch daily. A Burton, Michigan tradition since 1978.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 2280 S. Center Rd., Burton, MI 48519</p>
+                    <p><i class="fas fa-phone-alt"></i> (810) 742-8695</p>
+                    <p><i class="fas fa-envelope"></i> info@fredisgrille.com</p>
+                    <p><i class="fas fa-clock"></i> Open Daily: 7AM - 8PM</p>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <p><a href="#home" style="color: #bbb; text-decoration: none;">Home</a></p>
+                    <p><a href="#gallery" style="color: #bbb; text-decoration: none;">Gallery</a></p>
+                    <p><a href="#menu" style="color: #bbb; text-decoration: none;">Menu</a></p>
+                    <p><a href="#info" style="color: #bbb; text-decoration: none;">Hours & Location</a></p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear"></span> Fredi's Grille. All rights reserved. | <a href="#" style="color: #bbb;">Privacy Policy</a> | <a href="#" style="color: #bbb;">Terms of Service</a></p>
+                <p>Professional Demo by <strong>Md Hasnat</strong> - Full Stack Developer</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/8801673346203?text=Hi%20Fredi's%20Grille!%20I'd%20like%20to%20place%20an%20order." class="whatsapp-float" target="_blank" aria-label="Order on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // ===== DOM CONTENT LOADED =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navLinks = document.getElementById('navLinks');
+
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    navLinks.classList.toggle('active');
+                    mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                        ? '<i class="fas fa-times"></i>' 
+                        : '<i class="fas fa-bars"></i>';
+                });
+            }
+
+            // Close mobile menu when clicking a link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+
+            // Menu Tab Functionality
+            const menuTabs = document.querySelectorAll('.menu-tab');
+            const menuContents = document.querySelectorAll('.menu-content');
+
+            menuTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs and contents
+                    menuTabs.forEach(t => t.classList.remove('active'));
+                    menuContents.forEach(c => c.classList.remove('active'));
+
+                    // Add active class to clicked tab
+                    tab.classList.add('active');
+
+                    // Show corresponding content
+                    const tabId = tab.getAttribute('data-tab');
+                    document.getElementById(`${tabId}-content`).classList.add('active');
+                });
+            });
+
+            // Gallery Filter Functionality
+            const galleryTabs = document.querySelectorAll('.gallery-tab');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+
+            galleryTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs
+                    galleryTabs.forEach(t => t.classList.remove('active'));
+                    // Add active class to clicked tab
+                    tab.classList.add('active');
+
+                    const filter = tab.getAttribute('data-filter');
+
+                    // Show/hide gallery items
+                    galleryItems.forEach(item => {
+                        if (filter === 'all' || item.classList.contains(filter)) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 120,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Header scroll effect
+            window.addEventListener('scroll', () => {
+                const header = document.querySelector('header');
+                if(window.scrollY > 100) {
+                    header.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.15)';
+                } else {
+                    header.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.1)';
+                }
+            });
+
+            // Set current year in footer
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+        });
+    </script>
+</body>
+</html>
