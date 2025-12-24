@@ -333,6 +333,91 @@
             transform: translateY(0);
         }
 
+        /* ===== CUSTOMER REVIEWS SECTION ===== */
+        .reviews-section {
+            background-color: var(--light-gray);
+            padding: 80px 0;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .review-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+
+        .review-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .reviewer-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .reviewer-info h4 {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .review-stars {
+            color: #FFC107;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .review-source {
+            color: var(--gray);
+            font-size: 0.85rem;
+            font-style: italic;
+        }
+
+        .review-body p {
+            color: var(--dark);
+            font-size: 1rem;
+            line-height: 1.7;
+            font-style: italic;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .review-body p::before {
+            content: '"';
+            font-size: 3rem;
+            color: rgba(196, 30, 58, 0.15);
+            position: absolute;
+            left: -5px;
+            top: -15px;
+            font-family: Georgia, serif;
+        }
+
         /* ===== INFO SECTION WITH MAP ===== */
         .info-section {
             background-color: var(--light-gray);
@@ -839,7 +924,8 @@
             .info-grid,
             .footer-content,
             .menu-items,
-            .gallery-grid {
+            .gallery-grid,
+            .reviews-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
             
@@ -925,7 +1011,8 @@
             .info-grid,
             .footer-content,
             .menu-items,
-            .gallery-grid {
+            .gallery-grid,
+            .reviews-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -974,6 +1061,10 @@
             
             .food-image-item {
                 height: 200px;
+            }
+
+            .review-card {
+                padding: 20px;
             }
         }
 
@@ -1042,6 +1133,7 @@
                 <li><a href="#menu">Menu</a></li>
                 <li><a href="#full-menu">Full Menu</a></li>
                 <li><a href="#more-food">More Food</a></li>
+                <li><a href="#reviews">Reviews</a></li>
                 <li><a href="#info">Hours & Location</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
@@ -1726,6 +1818,87 @@
         </div>
     </section>
 
+    <!-- Customer Reviews Section -->
+    <section class="reviews-section" id="reviews">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Customers Say</h2>
+                <p>Real reviews from our valued guests in Burton, MI</p>
+            </div>
+
+            <div class="reviews-grid">
+                <!-- Review 1: Kristina Amaya -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-img" style="background: #C41E3A;">
+                            KA
+                        </div>
+                        <div class="reviewer-info">
+                            <h4>Kristina Amaya</h4>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="review-source">Google Reviews</p>
+                        </div>
+                    </div>
+                    <div class="review-body">
+                        <p>"If ever you are in the area & want a great meal with the best service, Fredi’s is definitely the place to be! I have yet to be disappointed with anything we have ordered. Breakfast is my favorite, however, their extensive menu has plenty for everyone. My personal favorite, Country boy pancakes - stuffed! 🤤"</p>
+                    </div>
+                </div>
+
+                <!-- Review 2: April Drew -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-img" style="background: #2E7D32;">
+                            AD
+                        </div>
+                        <div class="reviewer-info">
+                            <h4>April Drew</h4>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="review-source">Burton City Chat</p>
+                        </div>
+                    </div>
+                    <div class="review-body">
+                        <p>"I decided to stop at Fredi's Grille for breakfast this morning after my errands. They had a special for $11.99 Ribeye steak, eggs, hash browns or Tomatoes & toast. Fredi Never uses frozen steak and he cuts the fresh beef himself. Well let me tell you that steak was better than a steak in a steakhouse restaurant. I could not eat it all so my dogs will get some and the tomatoes were delicious too. If you are out and about today stop in and order this. It is so worth the money as delicious as every bite was."</p>
+                    </div>
+                </div>
+
+                <!-- Review 3: Michael B. -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-img" style="background: #333333;">
+                            MB
+                        </div>
+                        <div class="reviewer-info">
+                            <h4>Michael B.</h4>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="review-source">Yelp Reviews</p>
+                        </div>
+                    </div>
+                    <div class="review-body">
+                        <p>"Fantastic food and huge portions. The fish sandwich was huge as was the gyro and both tasted really good. The rice that came with the gyro was perfect and tasty as well. The baby Greek salad that came with the gyro and rice dinner was a big salad. Last, the patti Melt was wonderful as well. I'll take this restaurant over Leos any day - you get more food for your money and it was really good!"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Info Section with Map -->
     <section class="info-section" id="info">
         <div class="container">
@@ -1741,7 +1914,6 @@
                     </div>
                     <h3>Our Location</h3>
                     <div class="map-container">
-                        <!-- Replace YOUR_API_KEY with actual Google Maps API Key -->
                         <iframe 
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2933.112036900114!2d-83.636612924264!3d42.99623197114975!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8823765d7bdb9f8d%3A0x4c5b92a6a8b2b2b2!2s2280%20S%20Center%20Rd%2C%20Burton%2C%20MI%2048519%2C%20USA!5e0!3m2!1sen!2sbd!4v1691234567890!5m2!1sen!2sbd" 
                             allowfullscreen="" 
@@ -1817,6 +1989,7 @@
                     <p><a href="#menu" style="color: #bbb; text-decoration: none;">Featured Menu</a></p>
                     <p><a href="#full-menu" style="color: #bbb; text-decoration: none;">Full Menu</a></p>
                     <p><a href="#more-food" style="color: #bbb; text-decoration: none;">More Food</a></p>
+                    <p><a href="#reviews" style="color: #bbb; text-decoration: none;">Reviews</a></p>
                 </div>
             </div>
 
@@ -2100,7 +2273,7 @@
 
             // Animate elements on scroll
             const animateOnScroll = () => {
-                const elements = document.querySelectorAll('.info-card, .menu-item, .gallery-item');
+                const elements = document.querySelectorAll('.info-card, .menu-item, .gallery-item, .review-card');
                 
                 elements.forEach(element => {
                     const elementTop = element.getBoundingClientRect().top;
@@ -2144,13 +2317,13 @@
             // Add CSS for animations
             const animationStyles = document.createElement('style');
             animationStyles.textContent = `
-                .info-card, .menu-item, .gallery-item {
+                .info-card, .menu-item, .gallery-item, .review-card {
                     opacity: 0;
                     transform: translateY(20px);
                     transition: opacity 0.6s ease, transform 0.6s ease;
                 }
                 
-                .info-card.animated, .menu-item.animated, .gallery-item.animated {
+                .info-card.animated, .menu-item.animated, .gallery-item.animated, .review-card.animated {
                     opacity: 1;
                     transform: translateY(0);
                 }
@@ -2238,5 +2411,3 @@
     </script>
 </body>
 </html>
-
-           
